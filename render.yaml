@@ -5,6 +5,10 @@ services:
     branch: birch
     buildCommand: node brands/birch/build.mjs
     staticPublishPath: ./brands/birch/dist
+    routes:
+      - type: redirect
+        source: /.well-known/poppy.json
+        destination: https://z3nbirch.zendesk.com/.well-known/poppy.json
     headers:
       - path: /.well-known/*
         name: Access-Control-Allow-Origin
