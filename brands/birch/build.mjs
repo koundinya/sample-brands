@@ -25,7 +25,6 @@ const entry = {
 };
 const poppyEntry = {
   ...entry,
-  '@context': { osd: 'https://openservicedirectory.org/ns#' },
   identifier: `urn:air:${brandDomain}:support:poppy`,
   type: 'application/poppy+json',
   url: `https://${brandDomain}/.well-known/poppy.json`,
