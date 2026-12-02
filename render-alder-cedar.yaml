@@ -1,0 +1,18 @@
+# Deploy as two NEW static sites; the existing Birch service stays on its branch.
+services:
+  - type: web
+    runtime: static
+    name: alder-demo
+    branch: alder-cedar-matched-setup
+    buildCommand: node brands/alder/build.mjs
+    staticPublishPath: ./brands/alder/dist
+  - type: web
+    runtime: static
+    name: cedar-demo
+    branch: alder-cedar-matched-setup
+    buildCommand: node brands/cedar/build.mjs
+    staticPublishPath: ./brands/cedar/dist
+    routes:
+      - type: redirect
+        source: /.well-known/poppy.json
+        destination: https://z3ncedar.zendesk.com/.well-known/poppy.json
