@@ -1,42 +1,20 @@
-# Birch demo brand
+# Alder demo brand
 
-A fictional footwear brand for phonebook-bench. Its website and ARD point to support hosted at `z3nbirch.zendesk.com`.
+Alder is the Poppy-only phonebook-bench variant. This branch does not register anything with OSD and does not publish an ARD.
 
-## Deploy on Render
+## Existing Render site
 
-Create a **new Static Site** from this repository. Keep the existing sample deployment separate.
+For `https://alder-demo-8ftz.onrender.com`, use repository `koundinya/sample-brands` with these settings:
 
 | Setting | Value |
 | --- | --- |
-| Name | `birch-demo` |
-| Branch | `birch` |
-| Root directory | Leave blank |
-| Build command | `node brands/birch/build.mjs` |
-| Publish directory | `brands/birch/dist` |
+| Branch | alder |
+| Root directory | blank |
+| Build command | node brands/alder/build.mjs |
+| Publish directory | brands/alder/dist |
 
-Alternatively, create a new Blueprint from this branch's `render.yaml`.
+Save the settings and deploy the latest commit. If old redirect rules point `/.well-known/poppy.json` to Birch, remove those rules. The Alder build serves its own Poppy document; no redirect is required.
 
-No dependencies or credentials are needed. The build reads Render's assigned `RENDER_EXTERNAL_HOSTNAME` and writes it into the ARD brand domain and identifier. For a custom domain, set `BRAND_DOMAIN` to the hostname without a scheme or path.
+Verify `/`, `/support.html`, and `/.well-known/poppy.json`. Support links and MCP point only to `z3nalder.zendesk.com`. The Poppy organization domain intentionally stays `z3nalder.zendesk.com` to match the hosted support identity, not the Render hostname. The manifest mirrors the published Zendesk document checked on 2 December 2026; keep it aligned when that hosted interface changes.
 
-After deployment, open:
-
-- `/` for the brand website
-- `/support.html` for support options and FAQs
-- `/.well-known/ard.json` for the published service entry
-
-Use the exact entry in the deployed ARD when enrolling Birch in OSD. Deploying this site does not register it with OSD. If a registry assigns a different identifier or changes fields, reconcile the published entry before verification.
-
-## Local preview
-
-```sh
-BRAND_DOMAIN=birch.example node brands/birch/build.mjs
-python3 -m http.server 8876 --bind 127.0.0.1 --directory brands/birch/dist
-```
-
-The example hostname is only for local build checks. Do not enroll it.
-
-## Scope
-
-The website describes synthetic support requests, not implemented refund processing. Confirm the Zendesk Help Centre, request form and MCP tools are ready before a benchmark run. Both agent setups can see the server-card and ARD links on the website.
-
-No benchmark answers, customer data or credentials belong in this repository.
+Historical Birch files are retained but are not deployed by these settings. Leave the existing Birch Render service on branch `birch`.
