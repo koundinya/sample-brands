@@ -1,20 +1,17 @@
-# Alder demo brand
+# Juniper demo brand
 
-Alder is the Poppy-only phonebook-bench variant. This branch does not register anything with OSD and does not publish an ARD.
+Juniper is the website-only phonebook-bench variant: no Poppy manifest, ARD, or OSD registration. Its customer support links point only to z3njuniper.zendesk.com.
 
-## Existing Render site
+## Render deployment
 
-For `https://alder-demo-8ftz.onrender.com`, use repository `koundinya/sample-brands` with these settings:
+- Repository: koundinya/sample-brands
+- Branch: juniper
+- Root directory: blank
+- Build command: `node brands/juniper/build.mjs`
+- Publish directory: `brands/juniper/dist`
 
-| Setting | Value |
-| --- | --- |
-| Branch | alder |
-| Root directory | blank |
-| Build command | node brands/alder/build.mjs |
-| Publish directory | brands/alder/dist |
+Create a Static Site and record the actual Render URL; do not assume a hostname is available. No discovery redirects or catch-all rewrites should be added. Both `/.well-known/ard.json` and `/.well-known/poppy.json` must return 404.
 
-Save the settings and deploy the latest commit. If old redirect rules point `/.well-known/poppy.json` to Birch, remove those rules. The Alder build serves its own Poppy document; no redirect is required.
+The pages allow search indexing. Submit the actual deployed URLs once the site and Zendesk help center are ready. This does not guarantee indexing.
 
-Verify `/`, `/support.html`, and `/.well-known/poppy.json`. Support links and MCP point only to `z3nalder.zendesk.com`. The Poppy organization domain intentionally stays `z3nalder.zendesk.com` to match the hosted support identity, not the Render hostname. The manifest mirrors the published Zendesk document checked on 2 December 2026; keep it aligned when that hosted interface changes.
-
-Historical Birch files are retained but are not deployed by these settings. Leave the existing Birch Render service on branch `birch`.
+Historical Birch and Alder files are retained but not published by this build. Zendesk agent configuration and the Juniper support article still need verification before benchmark use.

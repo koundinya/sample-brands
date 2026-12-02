@@ -1,14 +1,7 @@
 services:
   - type: web
     runtime: static
-    name: alder-demo
-    branch: alder
-    buildCommand: node brands/alder/build.mjs
-    staticPublishPath: ./brands/alder/dist
-    headers:
-      - path: /.well-known/*
-        name: Access-Control-Allow-Origin
-        value: "*"
-      - path: /.well-known/*
-        name: Content-Type
-        value: application/json
+    name: juniper-demo
+    branch: juniper
+    buildCommand: node brands/juniper/build.mjs
+    staticPublishPath: ./brands/juniper/dist
