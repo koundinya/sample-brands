@@ -2,12 +2,12 @@
   "protocol_version": "1.0",
   "organization": {
     "name": "Alder",
-    "domain": "z3nalder.zendesk.com"
+    "domain": "z3naldershop.zendesk.com"
   },
   "apis": [
     {
       "type": "mcp",
-      "url": "https://z3nalder.zendesk.com/api/mcp",
+      "url": "https://z3naldershop.zendesk.com/api/mcp",
       "description": "Customer support: search the help center, create and track support requests, and message the brand's support team."
     }
   ]
