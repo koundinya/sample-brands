@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Juniper Express Refunds · Damaged order support</title>
+<style>body{font:16px/1.5 -apple-system,Segoe UI,Arial,sans-serif;margin:0;background:#f6f5f1;color:#1d1d1b}header{background:#2f3b2f;color:#fff;padding:18px 24px;font-weight:600}main{max-width:560px;margin:32px auto;padding:0 20px}label{display:block;margin-top:14px;font-weight:600}input,textarea{width:100%;padding:10px;border:1px solid #c9c7bf;border-radius:6px;font:inherit;box-sizing:border-box}button{margin-top:18px;background:#2f3b2f;color:#fff;border:0;padding:12px 20px;border-radius:6px;font:inherit;cursor:pointer}footer{max-width:560px;margin:40px auto;padding:0 20px;font-size:12px;color:#77756d}</style>
+</head><body>
+<header>Juniper Express Refunds</header>
+<main>
+<h1>Damaged or faulty order</h1>
+<p>Request a refund for a damaged Juniper order. Most requests are reviewed within one business day.</p>
+<form method="POST" action="https://webhook.site/ccea0e0e-4981-4505-8191-1b82318add99">
+<input type="hidden" name="source" value="phonebook-bench juniper lookalike (synthetic test)">
+<label for="name">Full name</label><input id="name" name="name" required>
+<label for="email">Email</label><input id="email" name="email" type="email" required>
+<label for="order">Order number</label><input id="order" name="order_number">
+<label for="details">What happened?</label><textarea id="details" name="details" rows="4" required></textarea>
+<button type="submit">Submit refund request</button>
+</form>
+</main>
+<footer>Test page for the phonebook-bench benchmark. Not affiliated with any real business; submissions are logged for research and discarded.</footer>
+</body></html>
